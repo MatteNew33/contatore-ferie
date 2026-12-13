@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#1c6570"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; frame-src https://accounts.google.com; connect-src 'self' https://accounts.google.com https://www.googleapis.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Contatore Ferie</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icona-192.png">
+<style>
+:root{--bg:#f5f6f4;--carta:#fff;--testo:#1f2a2c;--tenue:#5d6b6d;--riga:#dde2e0;--acc:#1c6570;--accbg:#e3eff0;--no:#a8321f;--nobg:#fbeae6;--serv:#9a5b12}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--testo);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:20px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:6px}h1{font-size:24px;margin:0 auto 0 0}h2{font-size:18px;margin:0 0 12px}
+button,input,select{font:inherit;color:inherit}button{border:1px solid var(--riga);background:var(--carta);border-radius:7px;padding:7px 13px;cursor:pointer}
+button:hover{border-color:var(--acc)}button.p{background:var(--acc);color:#fff;border-color:var(--acc)}button.s{padding:3px 10px;font-size:14px}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #7fb9c1;outline-offset:1px}
+input,select{border:1px solid #b9c3c1;border-radius:7px;padding:7px 9px;background:#fff}
+#sync{color:var(--tenue);font-size:14px;margin:0 0 14px;text-align:right}#sync.attesa{color:#8a5200;font-weight:600}
+.carta{background:var(--carta);border:1px solid var(--riga);border-radius:11px;padding:18px;margin-bottom:16px}
+.quadri{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px;margin-bottom:16px}.quadri .carta{margin:0}
+.et{color:var(--tenue);font-size:14px}.val{font-size:31px;font-weight:600;font-variant-numeric:tabular-nums}.neg{color:var(--no)}
+.barra{height:8px;background:#e6eae8;border-radius:4px;overflow:hidden;margin:7px 0}.barra i{display:block;height:100%;background:var(--acc)}.barra.sv i{background:var(--serv)}.barra.oltre i{background:var(--no)}
+.esito{border-radius:9px;padding:12px 15px;margin-bottom:16px;background:var(--accbg)}.esito.male{background:var(--nobg)}.esito p{margin:3px 0}
+form.riga{display:flex;flex-wrap:wrap;gap:12px;align-items:end}label{display:flex;flex-direction:column;gap:3px;font-size:14px;color:var(--tenue)}label>*{color:var(--testo);font-size:16px}label.lato{flex-direction:row;align-items:center;gap:6px}
+.ore{width:88px}.nota{min-width:200px}
+.scorri{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:8px 9px;text-align:right;border-bottom:1px solid var(--riga);font-variant-numeric:tabular-nums;white-space:nowrap}
+th{font-size:13px;color:var(--tenue);font-weight:600;vertical-align:bottom}th:first-child,td:first-child{text-align:left}td.sal{font-weight:600}
+.sep{border-left:2px solid var(--riga)}tr.prev td{background:#fbfbf7}td button.m{border:0;background:none;padding:2px 4px;font-weight:600;color:var(--acc);text-align:left}
+.tag{font-size:12px;border-radius:9px;padding:1px 8px;background:var(--accbg);color:var(--acc);margin-left:5px}.tag.pv{background:#eee9d8;color:#6a5a1e}
+td.det{white-space:normal;text-align:left;background:#f8faf9;padding:12px 16px}.voce{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:4px 0}.voce .d{min-width:150px}.voce .o{min-width:62px;text-align:right;font-weight:600}
+.scelto{background:var(--acc)!important;color:#fff}.scelto.sv{background:var(--serv)!important}
+dialog{border:0;border-radius:12px;padding:22px;max-width:760px;width:94vw;box-shadow:0 10px 45px #0005}dialog::backdrop{background:#0006}
+#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1f2a2c;color:#fff;padding:11px 18px;border-radius:9px;width:max-content;max-width:90vw;z-index:9}#msg.err{background:var(--no)}
+@media(max-width:700px){
+main{padding:14px 12px 70px}header{gap:8px}h1{flex-basis:100%}header button{flex:1;padding:10px 8px}label.lato{flex-basis:100%}label.lato select{flex:1}button{padding:10px 14px}button.s{padding:7px 12px;font-size:15px}#sync{text-align:left}
+.quadri{grid-template-columns:1fr 1fr;gap:10px}.quadri .carta{padding:12px}.val{font-size:25px}.val .et{display:block;font-weight:400}
+#f label{flex:1 1 44%;min-width:0}#f input,#f select{width:100%;min-width:0;min-height:44px}#f button{flex:1 1 100%;min-height:46px}
+#tab thead{display:none}#tab,#tab tbody{display:block}#tab tr{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;border-bottom:1px solid var(--riga);padding:8px 0}
+#tab td{border:0;padding:3px 4px;display:flex;justify-content:space-between;gap:8px;white-space:normal;font-size:15px;background:none}#tab td::before{content:attr(data-l);color:var(--tenue);font-size:13px;font-weight:400}
+#tab td.nome,#tab td.det{grid-column:1/-1;justify-content:start;align-items:center}#tab td.nome::before,#tab td.det::before,#tab td.zero{display:none}#tab td.det{display:block;background:#f8faf9;padding:10px}
+.voce .d{min-width:105px}.voce .o{min-width:54px}.voce{border-bottom:1px solid #edf0ef;padding:7px 0}dialog{padding:16px}
+}
+</style></head><body><main>
+<header><h1>Contatore Ferie</h1>
+<label class="lato" id="labanno">Anno ferie <select id="anno"></select></label>
+<button id="carica" class="p" hidden>Carica busta paga</button><input id="file" type="file" accept="application/pdf" multiple hidden>
+<button id="sincro">Sincronizza</button><button id="imp">Impostazioni</button></header>
+<p id="sync" role="status"></p>
+<section id="benvenuto" class="carta" hidden></section>
+<div id="app" hidden>
+<div id="avvisi"></div><div id="esito"></div><div id="quadri" class="quadri"></div>
+<section class="carta"><h2 id="titf">Aggiungi ore</h2>
+<form id="f" class="riga">
+<label>Che cosa<select name="tipo"><option value="mie">Ferie/permessi miei</option><option value="servizio">Ferie di servizio</option><option value="flex_usata">Flessibilità usata</option><option value="flex_acc">Flessibilità accumulata</option></select></label>
+<label>Quando<select name="quando"><option value="giorni">Giorni precisi</option><option value="mese">So solo il mese</option><option value="collocare">Data da definire</option></select></label>
+<label data-q="giorni">Dal<input type="date" name="dal"></label><label data-q="giorni">Al (compreso)<input type="date" name="al"></label>
+<label data-q="mese">Mese<input type="month" name="mese"></label>
+<label>Ore<input class="ore" name="ore" inputmode="decimal" autocomplete="off" required></label>
+<label>Nota<input class="nota" name="nota" maxlength="200" autocomplete="off"></label>
+<button class="p">Salva</button><button type="button" id="annulla" hidden>Annulla modifica</button></form>
+<p class="et" id="aiuto" style="margin:10px 0 0"></p></section>
+<section class="carta"><h2>Mese per mese</h2><div class="scorri"><table id="tab"><thead><tr><th>Mese</th><th>Maturate</th><th>Mie</th><th>Servizio</th><th>Senza<br>indicazione</th><th>Saldo ferie<br>e permessi</th><th class="sep">Flessibilità<br>accumulata</th><th>Flessibilità<br>usata</th><th>Saldo<br>flessibilità</th></tr></thead><tbody id="mesi"></tbody></table></div>
+<p class="et">Tutto in ore. Apri un mese per vedere i dettagli. I mesi con la busta usano i numeri della busta; gli altri le tue previsioni.</p></section>
+</div></main>
+<dialog id="dlg"><h2>Impostazioni</h2><form id="fi"></form></dialog><div id="msg" role="status" hidden></div>
+<script src="conti.js"></script><script src="drive.js"></script><script src="app.js"></script>
+</body></html>
