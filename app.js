@@ -131,9 +131,8 @@ function disegna() {
   $('#mesi').innerHTML = S.mesi.filter(m => m.anno == anno).map(m => {
     const ap = aperti.has(m.mese), b = m.fonte === 'busta';
     return `<tr class="${b ? '' : 'prev'}"><td class="nome"><button class="m" data-apri="${m.mese}" aria-expanded="${ap}">${ap ? '▾' : '▸'} ${nm(m.mese)}</button><span class="tag ${b ? '' : 'pv'}">${m.fonte}</span></td>`
-      + c('Mie', m.mie) + c('Servizio', m.servizio) + `<td class="sal" data-l="Saldo ferie">${sal(m.saldo)}</td>`
-      + c('Fless. accumulata', m.flex_acc, 'sep') + c('Fless. usata', m.flex_usata) + `<td class="sal" data-l="Saldo fless.">${sal(m.flex_saldo)}</td>`
-      + `<td class="sal sep" data-l="Servizio rimaste">${sal(m.servizio_resto)}</td></tr>`
+      + c('Mie', m.mie) + c('Servizio', m.servizio) + `<td class="sal" data-l="Servizio rimaste">${sal(m.servizio_resto)}</td><td class="sal" data-l="Saldo ferie">${sal(m.saldo)}</td>`
+      + c('Fless. accumulata', m.flex_acc, 'sep') + c('Fless. usata', m.flex_usata) + `<td class="sal" data-l="Saldo fless.">${sal(m.flex_saldo)}</td></tr>`
       + (ap ? `<tr><td class="det" colspan="8">${dettagli(m)}</td></tr>` : '');
   }).join('');
 }
