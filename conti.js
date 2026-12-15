@@ -193,6 +193,9 @@ const Conti = (() => {
       // ciò che non decido io è del servizio, compreso l'avanzo (o il debito) dell'anno prima
       x.quota_servizio = r2(Math.max(0, x.inizio + x.maturato - x.quota_mie));
       x.servizio_residuo = r2(Math.max(0, x.quota_servizio - x.servizio));
+      // ferie di servizio rimaste alla fine di ogni mese (sotto zero = oltre la quota)
+      let usate = 0;
+      for (const m of mm) { usate += m.servizio; m.servizio_resto = r2(x.quota_servizio - usate); }
       anni[a] = x;
     }
     return { mesi, anni, avvisi, maturato, quote, orari };
